@@ -36,6 +36,7 @@ Bez `pokreni.bat`: `npm install`, zatim `npm start`.
 | Začini! | Odgovori na situaciju i ubaci tuđu riječ. Najbolje fore dobijaju čvarke. |
 | Majstor i šegrt | Jedan počne crtež i ode, drugi ga završi, a ne zna šta je. Ostali pogađaju. |
 | Selo priča | Sami pišete pitanja (ili ih daje Gida) i glasate ko bi to od vas uradio. Optuženi se brani, selo presuđuje. |
+| Fajront | Jedan od vas je đavo, jedan doktor, jedan policajac, a ostali su civili. Noću đavo ubija, doktor spašava, policajac provjerava. Danju pričate i glasate. Traži bar četiri igrača. |
 
 Paketi pitanja: **Porodični** i **18+**. Pitanja se ne ponavljaju dok ne potrošite cijeli paket ili ne ugasite igru.
 
