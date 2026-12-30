@@ -40,6 +40,32 @@ Bez `pokreni.bat`: `npm install`, zatim `npm start`.
 
 Paketi pitanja: **Porodični** i **18+**. Pitanja se ne ponavljaju dok ne potrošite cijeli paket ili ne ugasite igru.
 
+## Probaj Fajront sam
+
+`npm install`, pa `node server/index.js --test fajront`. U pregledniku se otvori jedan igrač, a ostale igra računar. Isto radi za svaku igru, ali računar zna igrati samo Fajront.
+
+## Pripovjedač u Fajrontu
+
+Pripovjedač radi odmah, bez podešavanja: njegove replike su snimljene i nalaze se u igri. Jedino imena igrača izgovara poseban program, i samo ako ga podesiš. Bez njega se umjesto „Noćas je umro... Bakir“ čuje opšta replika, a sve ostalo je isto.
+
+Model glasa ima oko 3 GB i **nije u ovom repozitoriju**. Ko ga ima, podesi ga ovako:
+
+1. Instaliraj [Python](https://www.python.org) 3.12 i u folderu igre napravi okruženje: `python -m venv .venv`
+2. Instaliraj pakete (Windows: `.venv\Scripts\python`, Mac/Linux: `.venv/bin/python`):
+   ```
+   .venv/bin/python -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+   .venv/bin/python -m pip install omnivoice==0.2.1 pyyaml
+   ```
+   Na Macu iz prve naredbe izostavi `--index-url` i adresu.
+3. Napravi folder `glas/` sa ova tri dijela: `narrator_combo.pt`, folder modela pod imenom `model/` i datoteka `voice.yml` u kojoj piše `model: model`.
+4. U folderu igre napravi datoteku `.pripovjedac.json`, sa punim putanjama. Na Windowsu piši `/`, a ne `\`:
+   ```json
+   { "python": "/puna/putanja/gida/.venv/bin/python", "glas": "/puna/putanja/gida/glas" }
+   ```
+5. Pokreni igru. Kad neko uđe, u prozoru servera piše „Pripovjedač je spreman da izgovara imena.“
+
+Grafička kartica ne treba. Novo ime se pravi oko 20 sekundi na jačem procesoru, a poslije se pamti u folderu `.imena/`.
+
 ## Telefon ne može da otvori igru?
 
 - **Windows Firewall:** kad Windows prvi put pita, dozvoli Node.js na *privatnim* mrežama. Ako je prozor već odbijen: Windows sigurnost > Zaštitni zid > Dozvoli aplikaciju > Node.js > Privatno.

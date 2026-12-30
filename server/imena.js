@@ -15,7 +15,7 @@ async function naredbaIzPostavki() {
   try { tekst = await readFile(join(korijen, '.pripovjedac.json'), 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
   const { python, glas } = JSON.parse(tekst), puno = (x) => x.replace(/^~/, homedir());
   await mkdir(MAPA, { recursive: true });
-  return ['nice', '-n', '15', puno(python), '-B', join(korijen, 'server/pripovjedac/pripovjedac.py'), puno(glas), MAPA];
+  return [...(process.platform === 'win32' ? [] : ['nice', '-n', '15']), puno(python), '-X', 'utf8', '-B', join(korijen, 'server/pripovjedac/pripovjedac.py'), puno(glas), MAPA];
 }
 
 /** Pripovjedač koji izgovara imena dok igrači ulaze, u posebnom programu. Igra ga nikad ne čeka: ko nema svoj snimak, dobije opštu repliku.

@@ -11,3 +11,5 @@ Thumbs.db
 .pripovjedac.json
 .imena/
 __pycache__/
+.venv/
+/glas/

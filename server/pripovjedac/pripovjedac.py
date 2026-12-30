@@ -28,7 +28,7 @@ class Pripovjedac:
         y = yaml.safe_load((mapa / 'voice.yml').read_text())
         z = torch.load(next(mapa.glob('*.pt')), map_location='cpu', weights_only=True)
         s.glas = VoiceClonePrompt(ref_audio_tokens=z['ref_audio_tokens'], ref_text=z['ref_text'], ref_rms=z['ref_rms'])
-        s.model = OmniVoice.from_pretrained(y['model'], device_map='cpu', dtype=torch.float32, attn_implementation='sdpa').eval().requires_grad_(False)
+        s.model = OmniVoice.from_pretrained(str(mapa / Path(y['model']).expanduser()), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa').eval().requires_grad_(False)
 
     @torch.inference_mode()
     def reci(s, tekst, koraka):

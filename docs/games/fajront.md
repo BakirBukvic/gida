@@ -48,7 +48,7 @@ A new line is an entry in `REPLIKE` and its name as the last argument of `korak`
 - The game never waits for the program. It gets one name at a time. If it crashes or hangs it is started again, a name that stopped it twice is skipped, and after six stops in a row that no name caused it stays off. `test/imena.test.js` breaks it in all these ways.
 - A finished name is used after 4 seconds, so that every phone has downloaded it.
 - The program runs on the processor only and says each name once.
-- It needs `.pripovjedac.json` in the root, which is not in git: `{ "python": "...", "glas": "folder of the voice" }`. Without it no names are spoken. Spoken names are kept in `.imena/`, also not in git.
+- It needs `.pripovjedac.json` in the root, which is not in git: `{ "python": "...", "glas": "folder of the voice" }`. Without it no names are spoken. The `README.md` has the setup. Spoken names are kept in `.imena/`, also not in git.
 - New fixed lines: the same program with `--replike` records those that have no file yet.
 
 ## Secret
