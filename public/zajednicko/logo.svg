@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 384" role="img" aria-label="Gida, čokanj sa dvije šljive">
+<defs><path id="staklo" d="M92 74q9 36 5 72C91 202 34 222 34 290q0 26 14 42l-5 18q-3 16 14 16h146q17 0 14-16l-5-18q14-16 14-42c0-68-57-88-63-144q-4-36 5-72z"/>
+<path id="cep" d="M96 18q34-8 68 0l-10 46h-48z"/><rect id="grlo" x="77" y="56" width="106" height="24" rx="12"/><clipPath id="u"><use href="#staklo"/></clipPath></defs>
+<g fill="#fffdf7" stroke="#fffdf7" stroke-width="24" stroke-linejoin="round"><use href="#staklo"/><use href="#cep"/><use href="#grlo"/></g>
+<use href="#staklo" fill="#d3ecec"/>
+<g clip-path="url(#u)"><path d="M0 162q65-10 130 0t130 0v170H0z" fill="#ffdf85"/><path d="M0 162q65-10 130 0t130 0" fill="none" stroke="#e39a1c" stroke-width="5"/><path d="M40 332q90 14 180 0" fill="none" stroke="#2a1330" stroke-width="6"/></g>
+<path d="M114 90q4 28 2 52M146 90q-4 28-2 52" fill="none" stroke="#8fc3c6" stroke-width="6" stroke-linecap="round"/>
+<path d="M70 352h84" stroke="#fffdf7" stroke-width="7" stroke-linecap="round"/>
+<use href="#staklo" fill="none" stroke="#2a1330" stroke-width="8" stroke-linejoin="round"/>
+<use href="#cep" fill="#d08a4a" stroke="#2a1330" stroke-width="8" stroke-linejoin="round"/>
+<path d="M114 27l8 3M138 24l9 2M123 43l9-2M142 43l5 3" stroke="#8c4a1c" stroke-width="6" stroke-linecap="round"/>
+<use href="#grlo" fill="#eef9f8" stroke="#2a1330" stroke-width="8"/>
+<g transform="translate(-9 48) scale(.92)">
+<g stroke="#2a1330" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 170q-30 4-42 26M150 170q30 4 42 26" fill="none"/>
+<path d="M146 170q-24-22-56 4 28 20 56-4zM154 170q24-22 56 4-28 20-56-4z" fill="#2f9a5f"/>
+<ellipse cx="192" cy="243" rx="41" ry="51" fill="#2f6fe0" transform="rotate(-7 192 243)"/>
+<ellipse cx="110" cy="243" rx="43" ry="53" fill="#2447b0" transform="rotate(7 110 243)"/></g>
+<path d="M84 222q4-14 14-20M214 208q9 7 11 19" fill="none" stroke="#a9c4ff" stroke-width="7" stroke-linecap="round"/>
+<g fill="#fffdf7"><circle cx="97" cy="233" r="10"/><circle cx="182" cy="233" r="10"/><circle cx="208" cy="233" r="10"/></g>
+<g fill="#2a1330"><circle cx="99" cy="234" r="5"/><circle cx="180" cy="234" r="5"/><circle cx="206" cy="234" r="5"/></g>
+<path d="M116 235q8-8 16 0" fill="none" stroke="#fffdf7" stroke-width="6" stroke-linecap="round"/>
+<path d="M110 253q-11-7-20 1-8 6-15-2 3 17 18 15 11-2 17-9 6 7 17 9 15 2 18-15-7 8-15 2-9-8-20-1z" fill="#2a1330" stroke="#fffdf7" stroke-width="3" stroke-linejoin="round"/>
+<path d="M181 255q14 16 28 0z" fill="#fffdf7" stroke="#2a1330" stroke-width="5" stroke-linejoin="round"/>
+</g>
+</svg>

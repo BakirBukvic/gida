@@ -27,7 +27,7 @@ nav button { background: #00000040; padding: .5rem 1.1rem; border-radius: .5rem;
 .lobi main { align-content: end; gap: 1.6rem; }
 .lobi footer { min-height: 12rem; }
 .ulaz { display: grid; grid-template-columns: 23rem 24rem 27rem; gap: 4rem; align-items: end; text-align: left; margin-top: 3rem; }
-.ulaz .gida { width: 23rem; align-self: end; }
+.ulaz .gida { width: 18rem; align-self: end; justify-self: center; }
 .ulaz h1 { font-size: 11rem; line-height: .9; }
 .ulaz p { font-size: 2rem; margin-top: 1rem; }
 .karta { background: var(--bijela); color: var(--tinta); padding: 1.6rem; display: grid; justify-items: center; transform: rotate(1.5deg); }
@@ -98,7 +98,7 @@ body[data-faza=kraj] footer { visibility: hidden; }
 .mod { padding: .8rem 1.4rem; font-size: 1.35rem; } .mod .natpis { font-size: 2.1rem; }
 .mod.sklepaj { background: #a8420c; } .mod.uljez { background: #43215e; } .mod.kosamja { background: #9c2470; }
 .paketi { grid-area: 1 / 4 / 3 / 5; }
-.ulaz { margin-top: 1rem; } .ulaz .gida { width: 19rem; } .ulaz { grid-template-columns: 20rem 26rem 25rem; } .ulaz h1 { font-size: 10rem; }
+.ulaz { margin-top: 1rem; } .ulaz .gida { width: 15rem; } .ulaz { grid-template-columns: 20rem 26rem 25rem; } .ulaz h1 { font-size: 10rem; }
 .karta { padding: 1.1rem; } .karta img { width: 13rem; height: 13rem; } .karta .kod { font-size: 4.6rem; }
 
 .figura { background: #fff; aspect-ratio: 1000 / 2400; display: block; }
@@ -111,7 +111,7 @@ body[data-faza=kraj] footer { visibility: hidden; }
 .lobi main { gap: 1rem; padding-bottom: 1.2rem; }
 .lobi footer { min-height: 0; padding-bottom: 3.4rem; align-items: start; }
 .lobi .igrac { font-size: 1.4rem; line-height: 1.15; } .lobi .igrac .lik { width: 4.8rem; height: 4.8rem; }
-.ulaz .gida { width: 16rem; } .karta img { width: 11.5rem; height: 11.5rem; } .karta .kod { font-size: 4.2rem; }
+.ulaz .gida { width: 12.5rem; } .karta img { width: 11.5rem; height: 11.5rem; } .karta .kod { font-size: 4.2rem; }
 .celo { padding-top: 3.6rem; } .celo .lik { width: 15.5rem; height: 15.5rem; } .celo .papiric { top: .6rem; }
 .kraj li small { display: block; font-size: 1.4rem; font-weight: 500; line-height: 1.1; overflow-wrap: anywhere; }
 

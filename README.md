@@ -1,3 +1,5 @@
+<img src="public/zajednicko/logo.svg" alt="Gida: čokanj sa dvije šljive" width="150">
+
 # Gida
 
 Originalna balkanska party igra za 3 do 15 ljudi. Veliki ekran ide na TV ili laptop, a svako igra na svom telefonu.

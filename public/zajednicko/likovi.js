@@ -22,23 +22,8 @@ const LIKOVI = [
 /** Broj je crtež iz spiska, a tekst je oznaka slike koju je igrač sam napravio. */
 export const lik = (n) => typeof n === 'string' ? `<img src="/slika/${n.replace(/[^0-9a-f]/g, '')}.jpg" alt="Slika igrača" decoding="sync" draggable="false">` : `<svg viewBox="0 0 100 100" role="img" aria-label="${LIKOVI[n][0]}"><circle cx="50" cy="50" r="50" fill="${BOJE[n]}"/><g transform="translate(11 11) scale(.78)">${LIKOVI[n][1]}</g></svg>`;
 
-// Gida: brkata bakrena džezva na tacni, uz nju fildžan sa šarom sa ćilima.
-export const gida = `<svg viewBox="0 0 300 330" role="img" aria-label="Gida, brkata bosanska džezva sa fildžanom">
-<path d="M112 58q-16-14 0-28t0-26M150 52q-16-14 0-26t0-24M188 58q-16-14 0-28t0-26" fill="none" stroke="${B}" stroke-width="8" stroke-linecap="round"/>
-<path d="M206 112 280 46" stroke="${T}" stroke-width="30" stroke-linecap="round"/><path d="M206 112 280 46" stroke="#ffc531" stroke-width="16" stroke-linecap="round"/>
-<ellipse cx="150" cy="304" rx="143" ry="21" fill="#ffc531" stroke="${T}" stroke-width="7"/><ellipse cx="150" cy="300" rx="116" ry="11" fill="#e39a1c"/>
-<path d="M66 72 90 84h126l-20 46q48 34 48 92 0 78-98 78T48 222q0-58 48-92z" fill="#cf6f33" stroke="${T}" stroke-width="7" stroke-linejoin="round"/>
-<path d="M62 204q6-34 32-54" fill="none" stroke="#f0a468" stroke-width="9" stroke-linecap="round"/>
-<ellipse cx="150" cy="84" rx="63" ry="14" fill="#4d2413" stroke="${T}" stroke-width="6"/><path d="M112 82q18-8 34 0t40-2" fill="none" stroke="#c98d5a" stroke-width="5" stroke-linecap="round"/>
-<path d="M97 126q50 12 98 0" fill="none" stroke="#ffc531" stroke-width="9"/>
-<path d="M58 258q88 24 176 0" fill="none" stroke="#8c3d16" stroke-width="5"/><path d="M66 273l14-7 14 13 14-10 14 13 14-11 14 12 14-12 14 11 14-13 14 10 14-13 12 7" fill="none" stroke="#ffc531" stroke-width="6" stroke-linejoin="round"/>
-<path d="M88 158q16-13 32-3M174 155q17-10 32 3" fill="none" stroke="${T}" stroke-width="9" stroke-linecap="round"/>
-<circle cx="106" cy="180" r="9" fill="${T}"/><path d="M178 181q11 9 22 0" fill="none" stroke="${T}" stroke-width="7" stroke-linecap="round"/>
-<ellipse cx="148" cy="196" rx="16" ry="12" fill="#f0a468" stroke="${T}" stroke-width="6"/>
-<path d="M148 210q-19-8-39 5-19 11-35-4 6 29 35 26 28-4 39-19 11 15 39 19 29 3 35-26-16 15-35 4-20-13-39-5z" fill="${T}"/>
-<path d="M136 238q12 10 24 0" fill="none" stroke="${T}" stroke-width="6" stroke-linecap="round"/>
-<path d="M214 250h72q0 52-26 54h-20q-26-2-26-54z" fill="${B}" stroke="${T}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="250" cy="250" rx="36" ry="9" fill="#4d2413" stroke="${T}" stroke-width="6"/>
-<path d="M234 268l8 10-8 10-7-10zM250 268l8 10-8 10-8-10zM266 268l7 10-7 10-8-10z" fill="#d7263d"/></svg>`;
+// Logo: čokanj sa dvije šljive. Ista slika je i ikona stranice i logo u README.
+export const gida = '<img src="/zajednicko/logo.svg" alt="Gida, čokanj sa dvije šljive">';
 
 /** Heklani milje koji visi preko gornje ivice ekrana. redova = dubina vrha. */
 export function milje(redova = 5) {

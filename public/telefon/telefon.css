@@ -6,7 +6,7 @@ header .broj { font: 400 28px/1 Shrikhand; min-width: 38px; text-align: right; }
 main { width: 100%; max-width: 520px; margin: 0 auto; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
 main.sredina { justify-content: center; align-items: center; text-align: center; }
 h1 { font-size: 72px; } h2 { font-size: 27px; }
-.gida { width: 170px; align-self: center; } .veliki { width: 130px; height: 130px; }
+.gida { width: 135px; align-self: center; } .veliki { width: 130px; height: 130px; }
 .veliki { align-self: center; flex: none; }
 .profil { display: flex; justify-content: center; gap: 10px; } .profil button { background: var(--bijela); color: var(--tinta); border-radius: 6px; padding: 11px 18px; min-height: 46px; font-weight: 700; }
 form { display: flex; flex-direction: column; gap: 16px; }
