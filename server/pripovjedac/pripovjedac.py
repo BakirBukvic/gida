@@ -1,6 +1,6 @@
 """Pripovjedač govori imena igrača i stalne replike. Radi samo na procesoru.
 
-pripovjedac.py <mapa glasa> <mapa za imena>              čita {"id","ime","rod"} po redovima, a za svako ime vrati putanje gotovih snimaka
+pripovjedac.py <glas/> <mapa za imena>                   čita {"id","ime","rod"} po redovima, a za svako ime vrati putanje gotovih snimaka
 pripovjedac.py <mapa glasa> <mapa za mp3> --replike      čita jedan JSON {ime replike: tekst} i snimi sve koje još nema
 
 Ime se izgovori jednom, samo, pa se iza pauze doda na snimljeni početak: „Noćas je umro... Bakir.“ Tako je ime uvijek na kraju rečenice i u nominativu.
@@ -8,7 +8,7 @@ Sve se govori samo jednom."""
 import json, os, re, sys, time, unicodedata
 os.environ.update(CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1')
 from pathlib import Path
-import numpy as np, soundfile as sf, torch, yaml
+import numpy as np, soundfile as sf, torch
 from omnivoice import OmniVoice
 from omnivoice.models.omnivoice import VoiceClonePrompt
 
@@ -25,10 +25,9 @@ def bez_kvaka(t):
 class Pripovjedac:
     def __init__(s, mapa):
         torch.set_num_threads(max(2, min(8, (os.cpu_count() or 4) // 2)))
-        y = yaml.safe_load((mapa / 'voice.yml').read_text())
         z = torch.load(next(mapa.glob('*.pt')), map_location='cpu', weights_only=True)
         s.glas = VoiceClonePrompt(ref_audio_tokens=z['ref_audio_tokens'], ref_text=z['ref_text'], ref_rms=z['ref_rms'])
-        s.model = OmniVoice.from_pretrained(str(mapa / Path(y['model']).expanduser()), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa').eval().requires_grad_(False)
+        s.model = OmniVoice.from_pretrained(str(mapa / 'model'), device_map='cpu', dtype=torch.float32, attn_implementation='sdpa').eval().requires_grad_(False)
 
     @torch.inference_mode()
     def reci(s, tekst, koraka):
@@ -58,12 +57,13 @@ def replike(p, mapa, tekstovi):
         if put.exists(): continue
         t0 = time.time(); a = p.reci(t, 32)
         pisi(put, a) if put.suffix == '.mp3' else sf.write(put, a, HZ)
+        if put.stem in ('pobjeda-djavo', 'pobjeda-ekipa'): sf.write(OVDJE / f'{put.stem}.wav', a, HZ)   # početak na koji se dodaje ime
         print(f'{time.time() - t0:.0f}s {put.name}: {t}', flush=True)
 
 
 def imena(p, mapa):
     pocetak = {k: sf.read(OVDJE / f'{k}.wav', dtype='float32')[0] for k in POCECI}
-    kraj = {k: sf.read(OVDJE.parent.parent / f'public/fajront/glas/{k}.mp3', dtype='float32')[0] for k in ('pobjeda-djavo', 'pobjeda-ekipa')}
+    kraj = {k: sf.read(OVDJE / f'{k}.wav', dtype='float32')[0] for k in ('pobjeda-djavo', 'pobjeda-ekipa')}
     tisina = np.zeros(int(PAUZA * HZ), np.float32)
     print(json.dumps({'spreman': True}), flush=True)
     for red in sys.stdin:

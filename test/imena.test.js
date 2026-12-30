@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pokreniImena } from '../server/imena.js';
+import { naredbaZaGlas, pokreniImena } from '../server/imena.js';
+import { glasovi, izgovori, robot } from '../server/robot.js';
 import { pokreniServer } from '../server/index.js';
 
 const mapa = mkdtempSync(join(tmpdir(), 'gida-imena-')), mp3 = join(mapa, 'a.mp3'), los = join(mapa, 'los.mp3'), broj = join(mapa, 'broj');
@@ -28,13 +29,13 @@ const LAZNA = [process.execPath, '-e', LAZNI], postavke = { odmor: 5, rokImena: 
 const dok = async (uslov, ms = 8000) => { const kraj = Date.now() + ms; while (!uslov()) { assert.ok(Date.now() < kraj, 'predugo traje'); await new Promise((r) => setTimeout(r, 10)); } };
 const osoba = (ime, rod = 'm') => ({ ime, rod });
 
-test('imena: jedno pokvareno ime ne smeta ostalima, ni kad program padne ili se zaledi', async (t) => {
+test('imena: jedno pokvareno ime ne smeta ostalima, ni kad program padne ili se zaledi, i njega govori robot', async (t) => {
   const dobili = new Map(), poruke = [];
   const g = pokreniImena({ ...postavke, naredba: LAZNA, javi: (x) => poruke.push(x), naSnimke: (p, s) => dobili.set(p.ime, s) });
   t.after(g.ugasi);
   ['Ana', 'Pad', 'Pad ', ' Pad', 'Zastoj', 'Greska', 'Los', 'Nema', 'Prazno', 'Mujo', 'Suljo'].forEach((x) => g.trazi(osoba(x)));
-  await dok(() => dobili.size === 3 && ['Pad', 'Pad ', ' Pad', 'Zastoj'].every((x) => poruke.some((m) => m.includes(`„${x}“ se preskače`))));
-  assert.deepEqual([...dobili.keys()].sort(), ['Ana', 'Mujo', 'Suljo']);
+  await dok(() => dobili.size === 11 && ['Pad', 'Pad ', ' Pad', 'Zastoj'].every((x) => poruke.some((m) => m.includes(`„${x}“ se preskače`))));
+  assert.deepEqual([...dobili].filter(([, s]) => s.presuda.put.endsWith('.mp3')).map(([x]) => x).sort(), ['Ana', 'Mujo', 'Suljo']);
   for (const x of ['Greska', 'Los', 'Nema', 'Prazno']) assert.ok(poruke.some((m) => m.includes(`„${x}“ nije uspjelo`)), x);
   const { put, traje } = dobili.get('Ana').presuda;
   assert.ok(traje > 0 && g.datoteke.has(put) && !/ana|presuda/i.test(put));
@@ -50,18 +51,47 @@ test('imena: isto ime se govori jednom, a ko je otišao ne dobija ništa', async
   assert.equal(dobili[0][1], dobili[1][1]);
   assert.equal(g.datoteke.size, 1);
 });
-test('imena: bez programa, sa pokvarenim postavkama ili sa programom koji stalno pada, samo odustane i to kaže', async () => {
-  for (const [naredba, sta] of [[['nema-tog-programa'], /ENOENT/], [async () => { throw new Error('pokvarene postavke'); }, /pokvarene postavke/], [[process.execPath, '-e', 'process.exit(1)'], /6 puta zaredom/]]) {
-    const poruke = [], g = pokreniImena({ ...postavke, naredba, javi: (x) => poruke.push(x), naSnimke: () => assert.fail() });
-    g.trazi(osoba('Ana'));
-    await dok(() => poruke.some((x) => /ne izgovara imena/.test(x)));
-    assert.match(poruke.at(-1), sta);
-    g.trazi(osoba('Mujo')); g.ugasi(); g.ugasi();
+test('imena: bez modela, sa pokvarenim postavkama ili sa programom koji stalno pada, imena govori robot i to se kaže', async () => {
+  for (const [naredba, sta] of [[async () => null, /Nema modela glasa/], [['nema-tog-programa'], /ENOENT/], [async () => { throw new Error('pokvarene postavke'); }, /pokvarene postavke/], [[process.execPath, '-e', 'process.exit(1)'], /6 puta zaredom/]]) {
+    const poruke = [], dobili = new Map(), g = pokreniImena({ ...postavke, naredba, javi: (x) => poruke.push(x), naSnimke: (p, s) => dobili.set(p.ime, s) });
+    g.trazi(osoba('Ana')); // čeka dok se ne zna da programa nema
+    await dok(() => dobili.has('Ana'));
+    assert.ok(poruke.some((x) => /govori robot|izgovara robot/.test(x) && sta.test(x)), String(sta));
+    g.trazi(osoba('Mujo')); g.trazi(osoba('🔥'));
+    assert.deepEqual([...dobili.keys()], ['Ana', 'Mujo']);
+    const { put, traje } = dobili.get('Ana')['noc-smrt'];
+    assert.match(put, /^\/ime\/[0-9a-f]{24}\.wav$/);
+    assert.ok(traje > 1.5 && g.datoteke.get(put).length === 44 + Math.round(traje * 24000) * 2);
+    g.ugasi(); g.ugasi(); g.trazi(osoba('Suljo'));
+    assert.ok(!dobili.has('Suljo'));
   }
-  const poruke = [], g = pokreniImena({ ...postavke, naredba: async () => null, javi: (x) => poruke.push(x), naSnimke: () => assert.fail() });
-  g.trazi(osoba('Ana'));
-  await new Promise((r) => setTimeout(r, 30));
-  assert.deepEqual(poruke, []);
+});
+test('imena: model i Python se traže samo u folderu igre', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'gida-glas-')), win = process.platform === 'win32';
+  try {
+    assert.equal(await naredbaZaGlas(dir), null);
+    mkdirSync(join(dir, 'glas'));
+    await assert.rejects(naredbaZaGlas(dir), /model/);
+    mkdirSync(join(dir, 'glas/model')); writeFileSync(join(dir, 'glas/glas.pt'), '');
+    await assert.rejects(naredbaZaGlas(dir), /\.venv/);
+    const bin = join(dir, '.venv', win ? 'Scripts' : 'bin'), python = join(bin, win ? 'python.exe' : 'python');
+    mkdirSync(bin, { recursive: true }); writeFileSync(python, '');
+    const n = await naredbaZaGlas(dir);
+    assert.ok(n.includes(python) && n.includes(join(dir, 'glas')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('robot: slovo je glas, a svako ime sa slovima se može izgovoriti', () => {
+  const g = (x) => glasovi(x).map((r) => r.join(' ')).join(' | ');
+  assert.equal(g('Ljilja Đurđa'), 'ĺ i ĺ a | đ u r đ a');
+  assert.equal(g('Džemal'), 'ǆ e m a l'); assert.equal(g('Њuša'), 'ń u š a'); assert.equal(g('José99'), 'j o s e');
+  assert.equal(g('Annie'), 'a n i e'); assert.equal(g('BMW'), 'b ə m ə v ə'); assert.equal(g('Krk'), 'k r k'); assert.equal(g('7'), 's e d a m');
+  assert.equal(izgovori('🔥 !'), null);
+  for (const x of ['abcčćddžđefghijklljmnnjoprsštuvzž', 'Q w X y', 'ßøæœ', 'a', 'r', 'Ђорђе', '0123456789', 'W'.repeat(20)]) {
+    const z = izgovori(x);
+    assert.ok(z.length > 2000 && z.every((v) => Number.isFinite(v) && Math.abs(v) <= 0.96), x);
+  }
+  assert.notDeepEqual(robot({ ime: 'Ana', rod: 'm' }).presuda.b, robot({ ime: 'Ana', rod: 'z' }).presuda.b);
+  assert.deepEqual(Object.keys(robot({ ime: 'Ana', rod: 'z' })).sort(), ['noc-smrt', 'pobjeda-djavo', 'pobjeda-ekipa', 'presuda']);
 });
 test('imena: greška u igri kad ime stigne ne ruši server ni ostala imena', async (t) => {
   const dobili = [], poruke = [];

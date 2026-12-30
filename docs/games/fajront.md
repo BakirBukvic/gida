@@ -45,10 +45,11 @@ A new line is an entry in `REPLIKE` and its name as the last argument of `korak`
 **Names.** When a player joins, `server/imena.js` asks the voice program `server/pripovjedac/pripovjedac.py` for the name. The name is spoken once, alone, and joined behind recorded beginnings: "Noćas je umro... Bakir." So it always stands last and in the nominative, and only the beginning needs the gender, `rod`, which the player picks with the nickname. The lines are `noc-smrt`, `presuda` and both `pobjeda-` lines. The general recording plays while a name is not ready, and the console says why a name failed.
 
 - Every phone downloads the lines of every player, under addresses that say nothing. Otherwise the download would show who is next.
-- The game never waits for the program. It gets one name at a time. If it crashes or hangs it is started again, a name that stopped it twice is skipped, and after six stops in a row that no name caused it stays off. `test/imena.test.js` breaks it in all these ways.
+- The game never waits for the program. It gets one name at a time. If it crashes or hangs it is started again, a name that stopped it twice goes to the robot, and after six stops in a row that no name caused all names do. `test/imena.test.js` breaks it in all these ways.
 - A finished name is used after 4 seconds, so that every phone has downloaded it.
 - The program runs on the processor only and says each name once.
-- It needs `.pripovjedac.json` in the root, which is not in git: `{ "python": "...", "glas": "folder of the voice" }`. Without it no names are spoken. The `README.md` has the setup. Spoken names are kept in `.imena/`, also not in git.
+- The program needs two folders in the root of the game, both outside git: `glas/` with the voice (`model/` and one `.pt` file) and `.venv/` with Python. `server/imena.js#naredbaZaGlas` finds them, and there is no setting and no path outside the game. The `README.md` has the setup. Spoken names are kept in `.imena/`, also not in git.
+- Without `glas/`, or when the program does not work or fails on a name, `server/robot.js` says the name. It computes the sound letter by letter in plain JavaScript, so it works on every computer. The console says when the robot takes over and why.
 - New fixed lines: the same program with `--replike` records those that have no file yet.
 
 ## Secret

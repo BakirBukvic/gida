@@ -10,7 +10,7 @@ import { Soba, MODOVI } from './soba.js';
 import { pokreniImena } from './imena.js';
 
 const JAVNO = resolve(fileURLToPath(new URL('../public', import.meta.url)));
-const TIPOVI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.gz': 'application/octet-stream', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8' };
+const TIPOVI = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.gz': 'application/octet-stream', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8' };
 const ZAGLAVLJA = { 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ws:; img-src 'self' blob:; media-src 'self' blob:; frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-cache' };
 
 /** IPv4 adrese na kućnoj mreži, najvjerovatnija prva. */
@@ -64,7 +64,7 @@ export async function pokreniServer({ port = 3000, pokusaja = 10, imena = null }
         res.writeHead(200, { ...ZAGLAVLJA, 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600' }); // nova slika ima novu oznaku
         return res.end(soba.slike.get(oznaka)[zaGlavu ? 'glava' : 'slika']);
       }
-      if (pripovjedac?.datoteke.has(put)) return kraj(200, pripovjedac.datoteke.get(put), TIPOVI['.mp3']);
+      if (pripovjedac?.datoteke.has(put)) return kraj(200, pripovjedac.datoteke.get(put), TIPOVI[extname(put)]);
       const datoteka = resolve(join(JAVNO, put === '/' ? 'telefon/index.html' : put === '/ekran' ? 'ekran/index.html' : put));
       if (!datoteka.startsWith(JAVNO + sep) || !TIPOVI[extname(datoteka)]) return kraj(404, 'Nema te stranice.');
       const tijelo = await readFile(datoteka);

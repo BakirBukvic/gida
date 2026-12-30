@@ -46,25 +46,29 @@ Paketi pitanja: **Porodični** i **18+**. Pitanja se ne ponavljaju dok ne potro�
 
 ## Pripovjedač u Fajrontu
 
-Pripovjedač radi odmah, bez podešavanja: njegove replike su snimljene i nalaze se u igri. Jedino imena igrača izgovara poseban program, i samo ako ga podesiš. Bez njega se umjesto „Noćas je umro... Bakir“ čuje opšta replika, a sve ostalo je isto.
+Radi odmah, bez podešavanja. Njegove replike su snimljene i dolaze uz igru, a imena igrača izgovara robot.
 
-Model glasa ima oko 3 GB i **nije u ovom repozitoriju**. Ko ga ima, podesi ga ovako:
+Ako hoćeš da i imena govori pravim glasom, treba ti model glasa (oko 3 GB). **Nije u gitu**, nego ga staviš u folder igre:
 
-1. Instaliraj [Python](https://www.python.org) 3.12 i u folderu igre napravi okruženje: `python -m venv .venv`
-2. Instaliraj pakete (Windows: `.venv\Scripts\python`, Mac/Linux: `.venv/bin/python`):
-   ```
-   .venv/bin/python -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-   .venv/bin/python -m pip install omnivoice==0.2.1 pyyaml
-   ```
-   Na Macu iz prve naredbe izostavi `--index-url` i adresu.
-3. Napravi folder `glas/` sa ova tri dijela: `narrator_combo.pt`, folder modela pod imenom `model/` i datoteka `voice.yml` u kojoj piše `model: model`.
-4. U folderu igre napravi datoteku `.pripovjedac.json`, sa punim putanjama. Na Windowsu piši `/`, a ne `\`:
-   ```json
-   { "python": "/puna/putanja/gida/.venv/bin/python", "glas": "/puna/putanja/gida/glas" }
-   ```
-5. Pokreni igru. Kad neko uđe, u prozoru servera piše „Pripovjedač je spreman da izgovara imena.“
+```
+gida/
+  glas/          model glasa, git ga ne vidi
+    narrator_combo.pt
+    model/       config.json, model.safetensors, audio_tokenizer/ ...
+  .venv/         Python okruženje, git ga ne vidi
+```
 
-Grafička kartica ne treba. Novo ime se pravi oko 20 sekundi na jačem procesoru, a poslije se pamti u folderu `.imena/`.
+Okruženje se napravi jednom, u folderu igre, sa [Pythonom](https://www.python.org) 3.12:
+
+```
+python -m venv .venv
+.venv/bin/python -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install omnivoice==0.2.1
+```
+
+Na Windowsu umjesto `.venv/bin/python` piši `.venv\Scripts\python`. Na Macu izostavi `--index-url` i adresu.
+
+Igra sama nađe oba foldera, i pri pokretanju piše ko izgovara imena. Grafička kartica ne treba. Novo ime se pravi oko 20 sekundi na jačem procesoru, a poslije se pamti u folderu `.imena/`.
 
 ## Telefon ne može da otvori igru?
 

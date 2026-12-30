@@ -64,6 +64,8 @@ every change ─> prikazEkran for the TV, prikazIgrac for each phone ─> PRIKAZ
 | `server/sadrzaj/` | One file for each game: its questions and words |
 | `server/crtez.js` | Checking strokes |
 | `server/proba.js` | The test mode: computer players, only loaded with `--test` |
+| `server/imena.js` | Recordings of players' names, from the voice program or the robot |
+| `server/robot.js` | The robot voice |
 | `server/pomocno.js` | Shuffling, cleaning text, safe key lookup |
 | `public/ekran/` | The big screen |
 | `public/telefon/` | The phone |
