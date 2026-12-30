@@ -46,24 +46,6 @@ Paketi pitanja: **Porodični** i **18+**. Pitanja se ne ponavljaju dok ne potro�
 
 Ako se telefon zaključa ili stranica zatvori, otvori istu adresu ponovo. Vraćaš se u igru sa istim bodovima.
 
-## Profilna slika
-
-Svako na početku dobije crtež, a dugme „Slikaj se“ na telefonu otvara kameru. Slika se vidi svima u sobi, može se mijenjati između igara i ne snima se na računar: nestaje kad ugasiš Gidu.
-
-## Crtanje
-
-Na telefonu imaš olovku, kantu, kocku, krug, trougao i gumicu, devet boja i klizač za debljinu. Oblik razvučeš prstom, a dodir bez povlačenja daje gotovu veličinu. U igri „Sklepaj ga“ dio preko isprekidane linije vidi sljedeći igrač, a crtež se može predati tek poslije pet sekundi.
-
-## Dodavanje pitanja
-
-Sadržaj je u `server/sadrzaj/`, običan tekst pod navodnicima. Poslije izmjene ponovo pokreni igru. Test očekuje tačan broj stavki u paketu, pa promijeni i taj broj u `test/sadrzaj.test.js`.
-
-## Razvoj
-
-`npm test` provjerava pravila i odigra svih šest modova sa 3, 8 i 15 simuliranih igrača. Novi mod je jedna datoteka u `server/modovi/`, upisana u `server/soba.js`, plus prikazi u `public/ekran` i `public/telefon` i opis u `public/zajednicko/modovi.js`.
-
-Fontovi Shrikhand i Sofia Sans su pod licencom SIL OFL, priloženom uz njih.
-
 ## Doprinos i licenca
 
-Greške i ideje idu u [issues](https://github.com/t0pa/gida/issues), a izmjene kroz pull request. Detalji su u [CONTRIBUTING.md](CONTRIBUTING.md). Kod i sadržaj su pod licencom [MIT](LICENSE).
+Greške i ideje idu u [issues](https://github.com/t0pa/gida/issues), a izmjene kroz pull request. Detalji su u [CONTRIBUTING.md](CONTRIBUTING.md). Kod i sadržaj su pod licencom [MIT](LICENSE). Fontovi Shrikhand i Sofia Sans su pod licencom SIL OFL, priloženom uz njih.
