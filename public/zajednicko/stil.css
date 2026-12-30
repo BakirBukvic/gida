@@ -1,0 +1,26 @@
+@font-face { font-family: Shrikhand; src: url(fontovi/shrikhand-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; font-display: block; }
+@font-face { font-family: Shrikhand; src: url(fontovi/shrikhand-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02FF; font-display: block; }
+@font-face { font-family: 'Sofia Sans'; src: url(fontovi/sofia-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 1 1000; unicode-range: U+0000-00FF, U+2000-206F; font-display: block; }
+@font-face { font-family: 'Sofia Sans'; src: url(fontovi/sofia-sans-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 1 1000; unicode-range: U+0100-02FF; font-display: block; }
+:root {
+  --petrol: #0e4b5a; --crvena: #b91c2e; --plava: #2447b0; --zelena: #1b6b43;
+  --senf: #ffc531; --roza: #ff9db0; --bijela: #fffdf7; --tinta: #2a1330;
+  --zid: var(--petrol);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--zid); color: var(--bijela); font-family: 'Sofia Sans', sans-serif; transition: background-color .5s; }
+body[data-mod=zacini] { --zid: var(--crvena); }
+body[data-mod=sklepaj] { --zid: #a8420c; }
+body[data-mod=uljez] { --zid: #43215e; }
+body[data-mod=kosamja] { --zid: #9c2470; }
+body[data-mod=majstor] { --zid: var(--plava); }
+body[data-mod=selo] { --zid: var(--zelena); }
+h1, h2, .natpis { font-family: Shrikhand, serif; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+button:disabled { cursor: default; opacity: .5; }
+:focus-visible { outline: 4px solid var(--senf); outline-offset: 3px; }
+.lik img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.lik svg, .gida svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

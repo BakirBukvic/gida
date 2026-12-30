@@ -1,0 +1,27 @@
+# Kako doprinijeti
+
+*English below.*
+
+- **Greška ili ideja?** Otvori [issue](https://github.com/t0pa/gida/issues/new/choose).
+- **Sitna izmjena** (pitanje, riječ, tipfeler, popravka)? Odmah pošalji pull request.
+- **Veća izmjena** (nova igra, novo pravilo, novi izgled)? Prvo otvori issue da se dogovorimo.
+
+## Pull request
+
+1. Napravi fork i novu granu.
+2. Pokreni `npm install`, pa `npm start`, i probaj izmjenu.
+3. Pokreni `npm test`. Isti testovi se pokreću i na GitHubu.
+4. Pošalji pull request prema grani `main` i ukratko napiši šta se mijenja.
+
+## Sadržaj
+
+- Pišemo ijekavicom i latinicom.
+- Pitanja, riječi, crteži i zvukovi moraju biti tvoji, ne prepisani iz drugih igara.
+- Bez šala na račun nacije, vjere ili rata.
+- Prostije stvari idu u paket 18+.
+
+Slanjem izmjene pristaješ da bude objavljena pod licencom [MIT](LICENSE).
+
+## In English
+
+Open an issue for bugs and ideas. For small fixes, send a pull request straight away; for bigger changes, open an issue first. Fork the repo, make a branch, run `npm test`, and open a pull request against `main`. The game's text is in Bosnian (ijekavica, Latin script), and all content must be your own work. Contributions are published under the MIT license.

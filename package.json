@@ -1,0 +1,20 @@
+{
+  "name": "gida",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gida: balkanska party igra za kućna druženja",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.4"
+  },
+  "license": "MIT",
+  "repository": "github:t0pa/gida"
+}

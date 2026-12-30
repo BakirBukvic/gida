@@ -1,0 +1,59 @@
+body { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; font-size: 18px; line-height: 1.35; -webkit-tap-highlight-color: transparent; }
+header { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: #00000030; min-height: 60px; font-weight: 700; }
+header .lik { width: 40px; height: 40px; flex: none; } header .ime { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+header button { background: var(--bijela); color: var(--tinta); border-radius: 6px; padding: 9px 14px; font-weight: 700; }
+header .broj { font: 400 28px/1 Shrikhand; min-width: 38px; text-align: right; } .broj.hitno { color: var(--senf); }
+main { width: 100%; max-width: 520px; margin: 0 auto; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+main.sredina { justify-content: center; align-items: center; text-align: center; }
+h1 { font-size: 72px; } h2 { font-size: 27px; }
+.gida { width: 170px; align-self: center; } .veliki { width: 130px; height: 130px; }
+.veliki { align-self: center; flex: none; }
+.profil { display: flex; justify-content: center; gap: 10px; } .profil button { background: var(--bijela); color: var(--tinta); border-radius: 6px; padding: 11px 18px; min-height: 46px; font-weight: 700; }
+form { display: flex; flex-direction: column; gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 700; }
+input, textarea { width: 100%; padding: 14px; font-size: 20px; border: 3px solid var(--tinta); border-radius: 6px; background: var(--bijela); color: var(--tinta); font-weight: 600; }
+textarea { min-height: 120px; resize: none; }
+input.kod { font: 400 38px/1 Shrikhand; letter-spacing: .15em; text-transform: uppercase; }
+.glavno { background: var(--senf); color: var(--tinta); font-size: 21px; font-weight: 800; padding: 16px; border-radius: 6px; width: 100%; min-height: 58px; }
+.zacin { background: var(--bijela); color: var(--tinta); padding: 10px 14px; font-size: 18px; } .zacin strong { font: 400 30px/1.2 Shrikhand; display: block; overflow-wrap: anywhere; }
+.brojac { font-size: 15px; text-align: right; }
+.izbori { display: grid; gap: 10px; } .izbori.dva { grid-template-columns: 1fr 1fr; }
+.izbori button { background: var(--bijela); color: var(--tinta); padding: 13px 14px; min-height: 56px; border-radius: 6px; text-align: left; font-weight: 700; overflow-wrap: anywhere; display: flex; align-items: center; gap: 8px; }
+.izbori button[aria-pressed=true] { background: var(--senf); } .izbori .lik { width: 34px; height: 34px; flex: none; }
+fieldset { border: 0; padding: 0; min-width: 0; } legend { font-weight: 800; padding: 0 0 8px; font-size: 19px; }
+.stavka { background: var(--bijela); color: var(--tinta); padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-weight: 600; } .stavka > span { overflow-wrap: anywhere; }
+.kom { display: flex; align-items: center; gap: 8px; } .kom button { width: 46px; height: 46px; border-radius: 50%; background: var(--tinta); color: var(--bijela); font-size: 26px; line-height: 1; } .kom output { font: 400 26px/1 Shrikhand; min-width: 20px; text-align: center; }
+.stavka.ima { background: var(--senf); }
+.bodovi { font: 400 76px/1 Shrikhand; color: var(--senf); }
+#poruka { position: fixed; left: 16px; right: 16px; top: calc(70px + env(safe-area-inset-top)); z-index: 5; background: var(--senf); color: var(--tinta); padding: 14px; font-weight: 700; border: 3px solid var(--tinta); }
+.zavjesa { position: fixed; inset: 62px 0 0; background: #000000b3; display: grid; place-content: center; font: 400 60px Shrikhand; z-index: 4; }
+dialog { margin: auto; width: min(92vw, 440px); max-height: 86dvh; overflow: auto; border: 0; padding: 20px; background: var(--petrol); color: var(--bijela); } dialog::backdrop { background: #000a; } dialog h2 { margin-bottom: 12px; } dialog .izbori + h2 { margin-top: 20px; }
+.figura { aspect-ratio: 1000 / 2400; touch-action: auto; cursor: inherit; min-width: 0; }
+.okvir { align-self: center; width: min(52%, 21dvh); } .okvir .figura { width: 100%; display: block; }
+.likovi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .likovi button { background: var(--bijela); color: var(--tinta); padding: 6px; font-weight: 700; font-size: 16px; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 6px; align-items: center; } .likovi .figura { width: 100%; }
+.tajna { width: 100%; background: var(--bijela); color: var(--tinta); padding: 22px 16px; font-weight: 700; } .tajna strong, .papiric { font: 400 40px/1.15 Shrikhand; display: block; overflow-wrap: anywhere; }
+button.tajna { min-height: 230px; display: grid; align-content: center; gap: 8px; text-align: center; border-radius: 6px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tajna.jeste { background: #b91c2e; color: var(--bijela); }
+.papiric { background: var(--senf); color: var(--tinta); padding: 18px 26px; transform: rotate(-3deg); max-width: 100%; }
+textarea.nisko { min-height: 84px; }
+
+/* crtanje: papir dobija skoro cijelu širinu telefona, alati ostaju zbijeni */
+main.crta { max-width: 760px; gap: 8px; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
+.zadatak { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.2; } .zadatak h2 { font-size: 21px; } .zadatak p { font-size: 16px; }
+.papir { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; align-self: center; min-width: 270px; margin-inline: -8px; width: min(100% + 16px, (100dvh - 345px) * 1.149); }
+.papir.kvadrat { width: min(100% + 16px, 100dvh - 335px); }
+.papir canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; touch-action: none; cursor: crosshair; }
+.papir canvas.dio { aspect-ratio: 1000 / 800; } .papir canvas.viri { aspect-ratio: 1000 / 70; border-bottom: 2px dashed #2a133066; cursor: default; }
+.list { position: relative; }
+.odozdo canvas.viri { border-bottom: 0; border-top: 2px dashed #2a133066; }
+.pregib { position: absolute; inset: auto 0 0; border-top: 2px dashed #2a133040; pointer-events: none; }
+.pregib span { position: absolute; right: 6px; bottom: 100%; color: #2a1330b0; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.odozdo .pregib { inset: 0 0 auto; border-top: 0; border-bottom: 2px dashed #2a133040; } .odozdo .pregib span { bottom: auto; top: 100%; }
+.alati, .boje { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.alati button { height: 42px; border-radius: 6px; background: var(--bijela); color: var(--tinta); display: grid; place-items: center; padding: 0; } .alati svg { width: 25px; height: 25px; }
+.alati button[aria-pressed=true] { background: var(--senf); }
+.boje { grid-template-columns: repeat(10, 1fr); } .boje button { height: 34px; border-radius: 6px; border: 2px solid var(--bijela); padding: 0; } .boje button[aria-pressed=true] { outline: 4px solid var(--senf); outline-offset: 0; }
+.debljina { display: flex; align-items: center; gap: 10px; } .kutija { width: 44px; height: 38px; flex: none; display: grid; place-items: center; background: #cfc7d6; border-radius: 6px; overflow: hidden; } .tackica { border-radius: 50%; }
+.debljina input { flex: 1; min-width: 0; height: 38px; padding: 0; border: 0; background: none; accent-color: var(--senf); touch-action: none; }
+.crta .glavno { padding: 10px; min-height: 48px; }
+.autor { font-size: 20px; }
