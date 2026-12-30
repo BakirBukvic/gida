@@ -50,8 +50,8 @@ export async function pokreniServer({ port = 3000, pokusaja = 10, imena = null }
       }
     }
   };
-  const pripovjedac = imena ? pokreniImena({ ...imena, jeTu: (igrac) => soba.igraci.includes(igrac), naSnimke: (igrac, snimci) => { Object.assign(igrac, { snimci, snimciOd: Date.now() }); osvjezi(); } }) : null;
-  const soba = new Soba({ naPromjenu: osvjezi, naUlazak: (igrac) => pripovjedac?.trazi(igrac) });
+  const pripovjedac = imena ? pokreniImena({ ...imena, jeTu: (igrac) => soba.igraci.includes(igrac), naSnimke: (igrac, snimci) => { Object.assign(igrac, { snimci, snimciOd: Date.now() }); osvjezi(); }, naModel: (x) => { soba.modelGlasa = x; osvjezi(); } }) : null;
+  const soba = new Soba({ naPromjenu: osvjezi, naUlazak: (igrac) => pripovjedac?.trazi(igrac), naModelGlasa: (da) => { pripovjedac?.ukljuci(da); soba.igraci.forEach((x) => pripovjedac?.trazi(x)); } });
 
   const server = http.createServer(async (req, res) => {
     const kraj = (kod, tijelo, tip = 'text/plain; charset=utf-8') => { res.writeHead(kod, { ...ZAGLAVLJA, 'Content-Type': tip }); res.end(tijelo); };

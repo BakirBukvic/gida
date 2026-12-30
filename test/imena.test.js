@@ -66,6 +66,35 @@ test('imena: bez modela, sa pokvarenim postavkama ili sa programom koji stalno p
     assert.ok(!dobili.has('Suljo'));
   }
 });
+test('imena: domaćin isključi i uključi model glasa, i imena se svima promijene, i usred igre', async (t) => {
+  const srv = await pokreniServer({ port: 0, imena: { ...postavke, naredba: LAZNA, javi: () => {} } }), { soba } = srv;
+  t.after(() => srv.zatvori());
+  const vrsta = (p) => p.snimci?.presuda.put.split('.').at(-1), svi = (x) => soba.igraci.every((p) => vrsta(p) === x);
+  ['Ana', 'Mujo', 'Suljo', 'Haso'].forEach((ime) => soba.udji({ kod: soba.kod, ime, rod: 'm' }));
+  await dok(() => soba.modelGlasa === true && svi('mp3'));
+  assert.equal(soba.zaIgraca(soba.igraci[0]).modelGlasa, true);
+  for (const x of ['ne', undefined, 0]) { soba.upravljaj({ radnja: 'modelGlasa', ukljucen: x }); assert.equal(soba.modelGlasa, true); }
+  writeFileSync(broj, '');
+  soba.upravljaj({ radnja: 'modelGlasa', ukljucen: false });
+  assert.ok(soba.modelGlasa === false && svi('wav'));
+  assert.equal((await fetch(`http://localhost:${srv.port}${soba.igraci[0].snimci.presuda.put}`)).headers.get('content-type'), 'audio/wav');
+  assert.equal(vrsta(soba.udji({ kod: soba.kod, ime: 'Novi', rod: 'z' }).igrac), 'wav');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(readFileSync(broj, 'utf8'), ''); // isključen program se ne pokreće ponovo
+  soba.upravljaj({ radnja: 'pocni', mod: 'fajront' });
+  soba.upravljaj({ radnja: 'modelGlasa', ukljucen: true });
+  await dok(() => svi('mp3'));
+  for (const x of [false, true, false, true, false]) soba.upravljaj({ radnja: 'modelGlasa', ukljucen: x });
+  await new Promise((r) => setTimeout(r, 300));
+  assert.ok(soba.modelGlasa === false && svi('wav'));
+});
+test('imena: kad modela nema, nema se šta ni uključiti', async (t) => {
+  const srv = await pokreniServer({ port: 0, imena: { ...postavke, naredba: async () => null, javi: () => {} } });
+  t.after(() => srv.zatvori());
+  await new Promise((r) => setTimeout(r, 30));
+  srv.soba.upravljaj({ radnja: 'modelGlasa', ukljucen: true });
+  assert.equal(srv.soba.modelGlasa, null);
+});
 test('imena: model i Python se traže samo u folderu igre', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'gida-glas-')), win = process.platform === 'win32';
   try {

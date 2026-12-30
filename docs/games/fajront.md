@@ -50,6 +50,8 @@ A new line is an entry in `REPLIKE` and its name as the last argument of `korak`
 - The program runs on the processor only and says each name once.
 - The program needs two folders in the root of the game, both outside git: `glas/` with the voice (`model/` and one `.pt` file) and `.venv/` with Python. `server/imena.js#naredbaZaGlas` finds them, and there is no setting and no path outside the game. The `README.md` has the setup. Spoken names are kept in `.imena/`, also not in git.
 - Without `glas/`, or when the program does not work or fails on a name, `server/robot.js` says the name. It computes the sound letter by letter in plain JavaScript, so it works on every computer. The console says when the robot takes over and why.
+- The host turns the model off and on with the `modelGlasa` message, in the lobby and during the game. Off stops the program. `modelGlasa` in the room is `null` when the computer has no model, and then there is no button.
+- Every model keeps its names in its own folder inside `.imena/`, so a new model never speaks with the old voice.
 - New fixed lines: the same program with `--replike` records those that have no file yet.
 
 ## Secret

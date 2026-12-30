@@ -68,7 +68,7 @@ python -m venv .venv
 
 Na Windowsu umjesto `.venv/bin/python` piši `.venv\Scripts\python`. Na Macu izostavi `--index-url` i adresu.
 
-Igra sama nađe oba foldera, i pri pokretanju piše ko izgovara imena. Grafička kartica ne treba. Novo ime se pravi oko 20 sekundi na jačem procesoru, a poslije se pamti u folderu `.imena/`.
+Igra sama nađe oba foldera, i pri pokretanju piše ko izgovara imena. Domaćin može model isključiti i uključiti dugmetom „Isključi model glasa“, na TV-u ili na telefonu, prije igre i usred Fajronta. Kad je isključen, imena govori robot. Grafička kartica ne treba. Novo ime se pravi oko 20 sekundi na jačem procesoru, a poslije se pamti u folderu `.imena/`.
 
 ## Telefon ne može da otvori igru?
 

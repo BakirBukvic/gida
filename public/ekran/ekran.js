@@ -116,6 +116,7 @@ function nacrtaj() {
     s.faza === 'igra' && BESKRAJNE.includes(s.mod) && h('button', { onclick: () => pitaj('Završiti igru za sve? Bodovi ostaju.', 'Završi', () => upravljaj('zavrsi')) }, 'Završi igru'),
     s.faza === 'igra' && !BESKRAJNE.includes(s.mod) && h('button', { onclick: () => pitaj('Prekinuti ovu igru? Bodovi se gube.', 'Prekini', () => upravljaj('lobi')) }, 'Prekini igru'),
     s.faza === 'kraj' && h('button', { onclick: () => upravljaj('lobi') }, 'Izaberi novu igru'),
+    s.modelGlasa !== null && (lobi || s.mod === 'fajront') && h('button', { onclick: () => upravljaj('modelGlasa', { ukljucen: !s.modelGlasa }) }, s.modelGlasa ? 'Isključi model glasa' : 'Uključi model glasa'),
     lobi && s.viseAdresa && h('button', { onclick: () => upravljaj('adresa') }, 'Kod ne radi? Druga adresa'),
   ] : []).filter(Boolean), h('button', { onclick: () => { tiho = !zvuk.prebaci(); nacrtaj(); } }, tiho ? 'Uključi zvuk' : 'Isključi zvuk'));
 }

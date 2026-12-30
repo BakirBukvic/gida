@@ -62,6 +62,8 @@ def replike(p, mapa, tekstovi):
 
 
 def imena(p, mapa):
+    # svaki model ima svoju mapu, da novi ne govori imena starim glasom
+    m = (Path(sys.argv[1]) / 'model/model.safetensors').stat(); mapa = mapa / f'{m.st_size:x}-{int(m.st_mtime):x}'; mapa.mkdir(exist_ok=True)
     pocetak = {k: sf.read(OVDJE / f'{k}.wav', dtype='float32')[0] for k in POCECI}
     kraj = {k: sf.read(OVDJE / f'{k}.wav', dtype='float32')[0] for k in ('pobjeda-djavo', 'pobjeda-ekipa')}
     tisina = np.zeros(int(PAUZA * HZ), np.float32)

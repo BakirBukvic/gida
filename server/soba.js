@@ -25,10 +25,12 @@ export function procitajSliku(tekst, najvise = 48000) {
 }
 
 export class Soba {
-  constructor({ naPromjenu = () => {}, naUlazak = () => {}, rnd = Math.random } = {}) {
+  constructor({ naPromjenu = () => {}, naUlazak = () => {}, naModelGlasa = () => {}, rnd = Math.random } = {}) {
     this.kod = Array.from({ length: 4 }, () => SLOVA[randomInt(SLOVA.length)]).join('');
     this.naPromjenu = naPromjenu;
     this.naUlazak = naUlazak;
+    this.naModelGlasa = naModelGlasa;
+    this.modelGlasa = null; // da li imena igrača govori model; null ako ga na računaru nema
     this.rnd = rnd;
     this.igraci = [];
     this.arhiva = new Map(); // i izbačeni, da stari rezultati runde imaju ime
@@ -128,6 +130,11 @@ export class Soba {
       case 'paket':
         if (this.faza === 'igra' || !PAKETI.includes(p.paket)) return;
         this.paket = p.paket;
+        break;
+      case 'modelGlasa': // može i usred igre
+        if (this.modelGlasa === null || typeof p.ukljucen !== 'boolean' || p.ukljucen === this.modelGlasa) return;
+        this.modelGlasa = p.ukljucen;
+        this.naModelGlasa(p.ukljucen);
         break;
       case 'pocni': {
         if (this.faza === 'igra' || typeof p.mod !== 'string' || !imaKljuc(MODOVI, p.mod)) return;
@@ -236,7 +243,7 @@ export class Soba {
   zajednicko() {
     const gotovi = this.faza === 'igra' && this.korak !== 'uputstvo' ? this.mod.gotovi(this) : [];
     return {
-      tip: 'stanje', faza: this.faza, mod: this.modId, korak: this.korak, paket: this.paket, pauza: this.pauza,
+      tip: 'stanje', faza: this.faza, mod: this.modId, korak: this.korak, paket: this.paket, modelGlasa: this.modelGlasa, pauza: this.pauza,
       preostalo: this.faza === 'igra' ? this.preostalo() : null, trajanje: this.trajanje,
       domacin: this.domacin?.id ?? null, najmanje: NAJMANJE, najmanjeZa: NAJMANJE_ZA,
       igraci: this.igraci.map((p) => ({ id: p.id, ime: p.ime, izgled: p.izgled, lik: p.lik, odijelo: p.odijelo, bodovi: p.bodovi, pobjede: p.pobjede, veza: p.veza, gotov: gotovi.includes(p.id) })),

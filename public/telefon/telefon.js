@@ -85,6 +85,7 @@ function pitajUloge() {
 }
 const PITAJ = { sklepaj: pitajSmjer, fajront: pitajUloge };
 const izborModa = (n) => h('div.izbori', {}, Object.entries(MODOVI).map(([id, m]) => { const fali = n < (s.najmanjeZa[id] ?? s.najmanje); return h('button', { disabled: fali, onclick: () => (PITAJ[id] ? PITAJ[id]() : upravljaj('pocni', { mod: id })) }, h('span', {}, h('strong', {}, m.ime), h('br'), fali ? `Treba bar ${s.najmanjeZa[id]} igrača` : m.kratko)); }));
+const dugmeModela = (f = (x) => x) => (s.modelGlasa === null || (s.faza === 'igra' && s.mod !== 'fajront') ? [] : [h('button', { onclick: f(() => upravljaj('modelGlasa', { ukljucen: !s.modelGlasa })) }, s.modelGlasa ? 'Isključi model glasa' : 'Uključi model glasa')]);
 const izborPaketa = () => h('div.izbori.dva', { role: 'group', 'aria-label': 'Paket pitanja' }, Object.entries(PAKETI).map(([id, ime]) => h('button', { 'aria-pressed': String(s.paket === id), onclick: () => upravljaj('paket', { paket: id }) }, ime)));
 
 function pisanje({ najvise, polje, natpis, provjera, slanje }) {
@@ -265,7 +266,7 @@ const PRIKAZI = {
     const ja = s.igraci.find((p) => p.id === s.ja);
     if (s.domacin !== s.ja) return [...profil(ja), h('h2', {}, `${ja.ime}, u igri si!`), h('p', {}, 'Čekamo da domaćin izabere igru.')];
     const n = s.igraci.filter((p) => p.veza).length;
-    return [...profil(ja), h('h2', {}, 'Ti si domaćin'), h('p', {}, n < s.najmanje ? `Prijavljeno: ${n}. Treba bar ${s.najmanje} igrača.` : 'Kad svi uđu, izaberi igru.'), izborPaketa(), n >= s.najmanje && izborModa(n)];
+    return [...profil(ja), h('h2', {}, 'Ti si domaćin'), h('p', {}, n < s.najmanje ? `Prijavljeno: ${n}. Treba bar ${s.najmanje} igrača.` : 'Kad svi uđu, izaberi igru.'), izborPaketa(), h('div.izbori', {}, dugmeModela()), n >= s.najmanje && izborModa(n)];
   },
   uputstvo: () => [h('h2', {}, MODOVI[s.mod].ime), ...MODOVI[s.mod].koraci.map((k) => h('p', {}, k))],
   cekaj: (p) => [lice(s.igraci.find((x) => x.id === s.ja).izgled, '.veliki'), h('h2', {}, p.tekst)],
@@ -319,7 +320,7 @@ function meni() {
     h('button', { onclick: radi(() => upravljaj('pauza')) }, s.pauza ? 'Nastavi igru' : 'Pauza'),
     ...(s.pauza ? [] : [h('button', { onclick: radi(() => upravljaj('preskoci')) }, 'Preskoči ovaj dio')]),
     h('button', { onclick: (e) => { if (siguran) { upravljaj(beskrajna ? 'zavrsi' : 'lobi'); d.close(); } siguran = true; e.currentTarget.textContent = beskrajna ? 'Dodirni opet da završiš igru za sve' : 'Dodirni opet da prekineš igru'; } }, beskrajna ? 'Završi igru' : 'Prekini igru')] : []),
-  ...s.igraci.filter((p) => p.id !== s.ja).map(izbaci), h('button', { onclick: () => d.close() }, 'Zatvori')));
+  ...dugmeModela(radi), ...s.igraci.filter((p) => p.id !== s.ja).map(izbaci), h('button', { onclick: () => d.close() }, 'Zatvori')));
   d.showModal();
 }
 
@@ -334,7 +335,7 @@ function nacrtaj() {
   document.querySelector('.zavjesa')?.remove();
   if (s.pauza) document.body.append(h('div.zavjesa', {}, 'Pauza'));
   const { potezi, tudji, viri, ...bitno } = p;
-  const novi = JSON.stringify([bitno, s.faza === 'igra' ? s.korak : [s.igraci.map((x) => [x.id, x.veza, x.izgled]), s.paket, s.domacin]]);
+  const novi = JSON.stringify([bitno, s.faza === 'igra' ? s.korak : [s.igraci.map((x) => [x.id, x.veza, x.izgled]), s.paket, s.modelGlasa, s.domacin]]);
   if (novi === kljuc) return;
   kljuc = novi;
   naKrajuVremena = null;

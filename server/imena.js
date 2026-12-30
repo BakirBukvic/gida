@@ -22,11 +22,12 @@ export async function naredbaZaGlas(dir = korijen) {
 
 /** Pripovjedač koji izgovara imena dok igrači ulaze, u posebnom programu. Igra ga nikad ne čeka: ko nema svoj snimak, dobije opštu repliku.
  *  Programu se daje jedno po jedno ime. Kad stane ili zapne, pokrene se ponovo, a ime zbog kojeg je dvaput stao se preskoči.
+ *  naModel(true / false / null) kaže da li model govori, da li ga je domaćin isključio ili ne radi, ili ga nema. ukljuci(da) ga pali i gasi.
  *  Ime koje program ne izgovori, ili svako kad programa nema, izgovori robot.
  *  naSnimke(igrac, { replika: { put, traje } }) se zove kad je ime gotovo. `datoteke` su snimci koje server daje pod tim putevima. */
-export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, naredba = naredbaZaGlas, rokStarta = 120e3, rokImena = 180e3, odmor = 2000 }) {
+export function pokreniImena({ naSnimke, naModel = () => {}, jeTu = () => true, javi = console.log, naredba = naredbaZaGlas, rokStarta = 120e3, rokImena = 180e3, odmor = 2000 }) {
   const red = [], datoteke = new Map(), gotova = new Map();
-  let p = null, samoRobot = false, spreman = false, sada = null, padova = 0, ugaseno = false, rok, greske = '', broj = 0;
+  let p = null, samoRobot = false, tura = 0, spreman = false, sada = null, padova = 0, ugaseno = false, rok, greske = '', broj = 0;
 
   /** Zapamti snimke pod adresama iz kojih se ne vidi ni čije su ni šta govore. */
   const zapamti = (kljuc, zvuci, vrsta) => {
@@ -35,8 +36,9 @@ export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, 
     gotova.set(kljuc, snimci);
     return snimci;
   };
-  const robotski = ({ igrac, kljuc }) => {
+  const robotski = ({ igrac, kljuc: ime }) => {
     if (ugaseno || !jeTu(igrac)) return;
+    const kljuc = `robot/${ime}`;
     try {
       let snimci = gotova.get(kljuc);
       if (!snimci) { const zvuci = robot(igrac); if (!zvuci) return javi(`  Ime „${igrac.ime}“ nema slova, pa se ne izgovara.`); snimci = zapamti(kljuc, zvuci, 'wav'); }
@@ -45,10 +47,11 @@ export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, 
   };
   const ugasi = () => { ugaseno = true; red.length = 0; sada = null; clearTimeout(rok); p?.kill('SIGKILL'); };
   /** Programa nema ili ne radi: imena od sada govori robot, i ona koja čekaju. */
-  const stani = (zasto) => {
+  const stani = (zasto, iskljucio = false) => {
     if (ugaseno || samoRobot) return;
-    samoRobot = true; clearTimeout(rok); p?.kill('SIGKILL');
-    javi(zasto ? `  Model glasa ne radi, pa imena izgovara robot: ${zasto}` : '  Nema modela glasa (folder glas/), pa imena izgovara robot.');
+    samoRobot = true; spreman = false; tura++; clearTimeout(rok); p?.kill('SIGKILL'); p = null;
+    naModel(zasto || iskljucio ? false : null);
+    javi(iskljucio ? '  Model glasa je isključen, pa imena izgovara robot.' : zasto ? `  Model glasa ne radi, pa imena izgovara robot: ${zasto}` : '  Nema modela glasa (folder glas/), pa imena izgovara robot.');
     const cekaju = [...(sada && !sada.odgovoreno ? [sada] : []), ...red.splice(0)]; sada = null;
     cekaju.forEach(robotski);
   };
@@ -69,7 +72,7 @@ export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, 
     let o; try { o = JSON.parse(tekst); } catch { return; } // biblioteke znaju ispisati i svašta drugo
     if (o?.spreman) { spreman = true; clearTimeout(rok); javi('  Pripovjedač je spreman da izgovara imena.'); return sljedece(); }
     if (!sada || sada.odgovoreno || o?.id !== sada.id) return;
-    const z = sada, { igrac } = z;
+    const z = sada, { igrac } = z, t = tura;
     z.odgovoreno = true; // dok se čita snimak, isti odgovor se ne prima ponovo
     clearTimeout(rok);
     try {
@@ -83,7 +86,7 @@ export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, 
       const snimci = zapamti(z.kljuc, zvuci, 'mp3');
       padova = 0;
       javi(`  Ime „${igrac.ime}“ je izgovoreno za ${o.traje} s.`);
-      daj(igrac, snimci);
+      if (t === tura) daj(igrac, snimci); else robotski(z); // isključen dok se snimak čitao
     } catch (e) { javi(`  Ime „${igrac.ime}“ nije uspjelo, pa ga govori robot: ${e.message}`); robotski(z); }
     if (sada === z) sada = null;
     sljedece();
@@ -97,28 +100,31 @@ export function pokreniImena({ naSnimke, jeTu = () => true, javi = console.log, 
     // pad zbog imena se ne broji, jer se to ime preskoči; broji se program koji pada sam od sebe
     if ((!z || z.odgovoreno) && ++padova > 5) return stani(`program je stao ${padova} puta zaredom. ${zasto}`);
     javi(`  Program pripovjedača je stao i pokreće se ponovo. ${zasto}`);
-    setTimeout(start, odmor * Math.max(1, padova)).unref();
+    setTimeout(start, odmor * Math.max(1, padova), tura).unref();
   }
-  async function start() {
-    if (ugaseno || samoRobot) return;
+  async function start(t) {
+    if (ugaseno || t !== tura) return; // u međuvremenu je isključen
     try {
-      const n = typeof naredba === 'function' ? await naredba() : naredba;
+      const n = await (typeof naredba === 'function' ? naredba() : naredba); // uvijek poslije `return`, da onaj ko nas je pozvao bude spreman za naModel
+      if (ugaseno || t !== tura) return;
       if (!n) return stani();
-      if (ugaseno) return;
+      naModel(true);
       const ovaj = spawn(n[0], n.slice(1), { stdio: ['pipe', 'pipe', 'pipe'] });
       p = ovaj; greske = '';
       cekaj(rokStarta, 'pokretanje');
-      ovaj.on('error', (e) => { if (e.code === 'ENOENT') stani(e.message); else palo(ovaj, e.message); });
+      ovaj.on('error', (e) => { if (ovaj !== p) return; if (e.code === 'ENOENT') stani(e.message); else palo(ovaj, e.message); });
       ovaj.stdin.on('error', () => {}); // kad program stane, javi se „close“
       ovaj.stderr.on('data', (d) => { greske = (greske + d).slice(-600); });
       ovaj.on('close', (kod) => palo(ovaj, `(${kod ?? 'prekinut'}) ${greske.trim().split('\n').at(-1)}`));
       createInterface({ input: ovaj.stdout }).on('line', (t) => { if (ovaj === p) primi(t); });
-    } catch (e) { stani(e.message); }
+    } catch (e) { if (t === tura) stani(e.message); }
   }
-  start();
+  start(tura);
   return {
     datoteke,
     trazi(igrac) { if (ugaseno) return; const z = { igrac, kljuc: `${igrac.rod}/${igrac.ime.toLocaleLowerCase('bs')}` }; if (samoRobot) return robotski(z); red.push(z); sljedece(); },
+    /** Poslije ovoga za svakog igrača opet pozovi trazi. */
+    ukljuci(da) { if (ugaseno) return; if (!da) stani('', true); else if (samoRobot) { samoRobot = false; padova = 0; start(++tura); } },
     ugasi,
   };
 }
